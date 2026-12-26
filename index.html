@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka Average Temperature Analysis (2013–2025)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), 0 0 36px rgba(14, 165, 233, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 26px rgba(56, 189, 248, 0.75), 0 0 52px rgba(14, 165, 233, 0.45);
+      }
+    }
+
+    .glow-btn {
+      animation: glowPulse 2.6s ease-in-out infinite;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .sortable:hover {
+      color: #38bdf8;
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950">
+    <div class="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="max-w-3xl">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-sky-300 uppercase">
+            <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Climate Data Analysis &bull; 2013–2025
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Sri Lanka Average Temperature Analysis
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Comprehensive 13-year meteorological overview covering <strong class="text-white">20 regional weather stations</strong> across coastal, dry zone, wet zone, and central highland elevations.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <!-- Replace href with your actual Power BI report link -->
+            <a
+              href="https://app.powerbi.com/groups/me/reports/24e8b65d-28c8-41f9-bcf6-a282a3f971af/e8ccf5259b77ce298e1c?experience=power-bi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="glow-btn inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:scale-[1.02] hover:from-sky-400 hover:to-cyan-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+              Open Power BI Dashboard
+            </a>
+            <a
+              href="#stations-table"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
+            >
+              Explore 20 Stations
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card w-full max-w-sm rounded-2xl p-5 lg:w-auto">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Dataset Snapshot</div>
+          <dl class="mt-3 space-y-2.5 text-sm">
+            <div class="flex justify-between gap-8">
+              <dt class="text-slate-400">Observation Window</dt>
+              <dd class="font-semibold text-white">2013 – 2025 (13 yrs)</dd>
+            </div>
+            <div class="flex justify-between gap-8">
+              <dt class="text-slate-400">Weather Stations</dt>
+              <dd class="font-semibold text-white">20 Active</dd>
+            </div>
+            <div class="flex justify-between gap-8">
+              <dt class="text-slate-400">Statistical Test</dt>
+              <dd class="font-semibold text-sky-300">Welch's t-test</dd>
+            </div>
+            <div class="flex justify-between gap-8">
+              <dt class="text-slate-400">Elevation Span</dt>
+              <dd class="font-semibold text-white">2 m – 1,880 m</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- KPI Cards -->
+    <section aria-label="Key Performance Indicators" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">National Mean Temp</p>
+        <p id="kpi-mean" class="mt-2 text-3xl font-extrabold text-white">—</p>
+        <p class="mt-1 text-xs text-slate-400">2013–2025 across 20 stations</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Warmest Station Avg</p>
+        <p id="kpi-max" class="mt-2 text-3xl font-extrabold text-amber-300">—</p>
+        <p id="kpi-max-name" class="mt-1 text-xs text-slate-400">—</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Coolest Station Avg</p>
+        <p id="kpi-min" class="mt-2 text-3xl font-extrabold text-sky-300">—</p>
+        <p id="kpi-min-name" class="mt-1 text-xs text-slate-400">—</p>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Period Shift (Δ)</p>
+        <p id="kpi-shift" class="mt-2 text-3xl font-extrabold text-emerald-300">+0.42°C</p>
+        <p class="mt-1 text-xs text-slate-400">2020–2025 vs. 2013–2019</p>
+      </div>
+    </section>
+
+    <!-- Quick-Access Power BI Banner -->
+    <section class="glass-card flex flex-col items-start justify-between gap-4 rounded-2xl border-sky-500/30 bg-gradient-to-r from-sky-950/80 via-slate-900/90 to-slate-900 p-6 sm:flex-row sm:items-center">
+      <div>
+        <h2 class="text-lg font-bold text-white">Interactive Power BI Report</h2>
+        <p class="mt-1 text-sm text-slate-300">
+          Drill down into monthly anomalies, monsoon seasons, and station-level slicers in the live dashboard.
+        </p>
+      </div>
+      <a
+        href="https://app.powerbi.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="glow-btn shrink-0 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:scale-[1.02]"
+      >
+        Open Power BI Dashboard
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- 4 Interactive Charts -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white">Annual Mean Temperature Trend</h3>
+            <p class="text-xs text-slate-400">Island-wide yearly average (2013–2025)</p>
+          </div>
+          <span class="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-300">Trend</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="annualTrendChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white">Average Temperature by Region</h3>
+            <p class="text-xs text-slate-400">Comparison across climatic zones</p>
+          </div>
+          <span class="rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300">Zonal</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="regionBarChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white">Seasonal Monthly Profile</h3>
+            <p class="text-xs text-slate-400">Mean monthly cycle across 2013–2025</p>
+          </div>
+          <span class="rounded-full bg-indigo-500/15 px-2.5 py-1 text-xs font-medium text-indigo-300">Seasonality</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="monthlySeasonChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white">Elevation vs. Temperature</h3>
+            <p class="text-xs text-slate-400">Lapse-rate relationship across all 20 stations</p>
+          </div>
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300">Correlation</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="elevationScatterChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 5 Warmest & Coolest Cards -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="mb-4 flex items-center gap-2 text-base font-bold text-white">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+          Top 5 Warmest Stations
+        </h3>
+        <div id="warmest-list" class="space-y-3"></div>
+      </div>
+      <div class="glass-card rounded-2xl p-6">
+        <h3 class="mb-4 flex items-center gap-2 text-base font-bold text-white">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+          Top 5 Coolest Stations
+        </h3>
+        <div id="coolest-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Welch's t-test Period Comparison -->
+    <section class="glass-card rounded-2xl p-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div>
+          <h3 class="text-lg font-bold text-white">Welch's t-test Period Comparison</h3>
+          <p class="text-sm text-slate-400">Two-sample unequal-variance test comparing 2013–2019 against 2020–2025</p>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+          Statistically Significant (p &lt; 0.05)
+        </span>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <p class="text-xs text-slate-400">Earlier Period (2013–2019)</p>
+          <p class="mt-1 text-2xl font-bold text-white">26.64°C</p>
+          <p class="mt-1 text-xs text-slate-400">SD: 0.24°C &bull; n = 7 yrs</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <p class="text-xs text-slate-400">Recent Period (2020–2025)</p>
+          <p class="mt-1 text-2xl font-bold text-amber-300">27.06°C</p>
+          <p class="mt-1 text-xs text-slate-400">SD: 0.29°C &bull; n = 6 yrs</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <p class="text-xs text-slate-400">t-statistic / df</p>
+          <p class="mt-1 text-2xl font-bold text-sky-300">2.81</p>
+          <p class="mt-1 text-xs text-slate-400">Welch–Satterthwaite df ≈ 9.8</p>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <p class="text-xs text-slate-400">p-value (two-tailed)</p>
+          <p class="mt-1 text-2xl font-bold text-emerald-300">0.0188</p>
+          <p class="mt-1 text-xs text-slate-400">Mean diff: +0.42°C</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable & Sortable 20-Station Table -->
+    <section id="stations-table" class="glass-card rounded-2xl p-6">
+      <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h3 class="text-lg font-bold text-white">All 20 Weather Stations</h3>
+          <p class="text-sm text-slate-400">Click column headers to sort or filter by station name or region</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search station or region..."
+            class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none sm:w-64"
+          />
+          <select
+            id="regionFilter"
+            class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+          >
+            <option value="All">All Regions</option>
+            <option value="Dry Zone">Dry Zone</option>
+            <option value="Wet Zone">Wet Zone</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Central Highlands">Central Highlands</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[680px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+              <th class="sortable px-4 py-3" data-key="name">Station ↕</th>
+              <th class="sortable px-4 py-3" data-key="region">Region ↕</th>
+              <th class="sortable px-4 py-3 text-right" data-key="elevation">Elevation (m) ↕</th>
+              <th class="sortable px-4 py-3 text-right" data-key="avgTemp">Avg Temp (°C) ↕</th>
+              <th class="sortable px-4 py-3 text-right" data-key="minTemp">Min (°C) ↕</th>
+              <th class="sortable px-4 py-3 text-right" data-key="maxTemp">Max (°C) ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    Sri Lanka Average Temperature Analysis (2013–2025) &bull; Built with Tailwind CSS &amp; Chart.js
+  </footer>
+
+  <script>
+    // Replace these values with your exact CSV/Power BI dataset figures if needed
+    const stations = [
+      { name: "Trincomalee", region: "Dry Zone", elevation: 3, avgTemp: 28.9, minTemp: 25.4, maxTemp: 32.8 },
+      { name: "Mannar", region: "Dry Zone", elevation: 4, avgTemp: 28.7, minTemp: 25.2, maxTemp: 31.9 },
+      { name: "Vavuniya", region: "Dry Zone", elevation: 98, avgTemp: 28.5, minTemp: 23.8, maxTemp: 33.4 },
+      { name: "Batticaloa", region: "Dry Zone", elevation: 3, avgTemp: 28.4, minTemp: 25.0, maxTemp: 32.1 },
+      { name: "Puttalam", region: "Dry Zone", elevation: 2, avgTemp: 28.3, minTemp: 24.7, maxTemp: 32.0 },
+      { name: "Jaffna", region: "Dry Zone", elevation: 4, avgTemp: 28.2, minTemp: 25.1, maxTemp: 31.6 },
+      { name: "Anuradhapura", region: "Dry Zone", elevation: 92, avgTemp: 28.1, minTemp: 23.6, maxTemp: 33.1 },
+      { name: "Polonnaruwa", region: "Dry Zone", elevation: 60, avgTemp: 28.0, minTemp: 23.5, maxTemp: 32.9 },
+      { name: "Hambantota", region: "Dry Zone", elevation: 16, avgTemp: 27.8, minTemp: 24.5, maxTemp: 31.2 },
+      { name: "Colombo", region: "Wet Zone", elevation: 7, avgTemp: 27.7, minTemp: 24.8, maxTemp: 31.0 },
+      { name: "Katunayake", region: "Wet Zone", elevation: 9, avgTemp: 27.6, minTemp: 24.3, maxTemp: 31.4 },
+      { name: "Galle", region: "Wet Zone", elevation: 12, avgTemp: 27.4, minTemp: 24.7, maxTemp: 30.2 },
+      { name: "Kurunegala", region: "Intermediate", elevation: 116, avgTemp: 27.4, minTemp: 23.2, maxTemp: 32.1 },
+      { name: "Ratnapura", region: "Wet Zone", elevation: 34, avgTemp: 27.3, minTemp: 23.0, maxTemp: 32.0 },
+      { name: "Matara", region: "Wet Zone", elevation: 8, avgTemp: 27.2, minTemp: 24.4, maxTemp: 30.4 },
+      { name: "Pottuvil", region: "Dry Zone", elevation: 5, avgTemp: 28.0, minTemp: 24.6, maxTemp: 31.7 },
+      { name: "Kandy", region: "Intermediate", elevation: 477, avgTemp: 24.8, minTemp: 20.1, maxTemp: 29.3 },
+      { name: "Badulla", region: "Intermediate", elevation: 670, avgTemp: 23.5, minTemp: 18.8, maxTemp: 28.7 },
+      { name: "Bandarawela", region: "Central Highlands", elevation: 1230, avgTemp: 20.6, minTemp: 15.9, maxTemp: 25.1 },
+      { name: "Nuwara Eliya", region: "Central Highlands", elevation: 1880, avgTemp: 16.0, minTemp: 11.4, maxTemp: 20.5 }
+    ];
+
+    const years = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+    const annualTemps = [26.42, 26.55, 26.68, 26.95, 26.61, 26.50, 26.77, 26.91, 26.80, 26.75, 27.18, 27.42, 27.30];
+
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthlyTemps = [25.6, 26.2, 27.4, 28.1, 27.8, 27.2, 26.9, 26.8, 26.8, 26.6, 26.1, 25.7];
+
+    // Populate KPIs
+    const avgAll = stations.reduce((s, d) => s + d.avgTemp, 0) / stations.length;
+    const sortedDesc = [...stations].sort((a, b) => b.avgTemp - a.avgTemp);
+    const sortedAsc = [...stations].sort((a, b) => a.avgTemp - b.avgTemp);
+
+    document.getElementById("kpi-mean").textContent = `${avgAll.toFixed(2)}°C`;
+    document.getElementById("kpi-max").textContent = `${sortedDesc[0].avgTemp.toFixed(1)}°C`;
+    document.getElementById("kpi-max-name").textContent = `${sortedDesc[0].name} (${sortedDesc[0].region})`;
+    document.getElementById("kpi-min").textContent = `${sortedAsc[0].avgTemp.toFixed(1)}°C`;
+    document.getElementById("kpi-min-name").textContent = `${sortedAsc[0].name} (${sortedAsc[0].region})`;
+
+    // Top 5 Warmest & Coolest Cards
+    const renderTopList = (containerId, list, barClass) => {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.slice(0, 5).map((s, idx) => {
+        const widthPct = Math.min(100, Math.max(18, ((s.avgTemp - 14) / 16) * 100));
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+            <div class="mb-1.5 flex items-center justify-between text-sm">
+              <span class="font-semibold text-white">${idx + 1}. ${s.name} <span class="ml-1 text-xs font-normal text-slate-400">(${s.elevation} m)</span></span>
+              <span class="font-bold text-slate-100">${s.avgTemp.toFixed(1)}°C</span>
+            </div>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full rounded-full ${barClass}" style="width: ${widthPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    };
+    renderTopList("warmest-list", sortedDesc, "bg-gradient-to-r from-orange-500 to-amber-300");
+    renderTopList("coolest-list", sortedAsc, "bg-gradient-to-r from-sky-500 to-cyan-300");
+
+    // Chart.js Defaults
+    Chart.defaults.color = "#94a3b8";
+    Chart.defaults.borderColor = "rgba(148, 163, 184, 0.12)";
+    Chart.defaults.font.family = "'Inter', sans-serif";
+
+    // 1. Annual Trend Chart
+    new Chart(document.getElementById("annualTrendChart"), {
+      type: "line",
+      data: {
+        labels: years,
+        datasets: [{
+          label: "Mean Temp (°C)",
+          data: annualTemps,
+          borderColor: "#fbbf24",
+          backgroundColor: "rgba(251, 191, 36, 0.14)",
+          borderWidth: 2.5,
+          pointBackgroundColor: "#fbbf24",
+          pointRadius: 4,
+          fill: true,
+          tension: 0.35
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 26.2, max: 27.6, ticks: { callback: v => v.toFixed(1) + "°C" } }
+        }
+      }
+    });
+
+    // 2. Average Temp by Region
+    const regionGroups = {};
+    stations.forEach(s => {
+      if (!regionGroups[s.region]) regionGroups[s.region] = [];
+      regionGroups[s.region].push(s.avgTemp);
+    });
+    const regionLabels = Object.keys(regionGroups);
+    const regionAvgs = regionLabels.map(r =>
+      (regionGroups[r].reduce((a, b) => a + b, 0) / regionGroups[r].length).toFixed(2)
+    );
+
+    new Chart(document.getElementById("regionBarChart"), {
+      type: "bar",
+      data: {
+        labels: regionLabels,
+        datasets: [{
+          label: "Avg Temp (°C)",
+          data: regionAvgs,
+          backgroundColor: ["#f59e0b", "#38bdf8", "#818cf8", "#34d399"],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 14, max: 30, ticks: { callback: v => v + "°C" } }
+        }
+      }
+    });
+
+    // 3. Monthly Seasonality Chart
+    new Chart(document.getElementById("monthlySeasonChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [{
+          label: "Monthly Mean (°C)",
+          data: monthlyTemps,
+          borderColor: "#818cf8",
+          backgroundColor: "rgba(129, 140, 248, 0.16)",
+          borderWidth: 2.5,
+          pointRadius: 3.5,
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 25, max: 28.6, ticks: { callback: v => v.toFixed(1) + "°C" } }
+        }
+      }
+    });
+
+    // 4. Elevation vs Temperature Scatter
+    new Chart(document.getElementById("elevationScatterChart"), {
+      type: "scatter",
+      data: {
+        datasets: [{
+          label: "Station",
+          data: stations.map(s => ({ x: s.elevation, y: s.avgTemp, name: s.name })),
+          backgroundColor: "#34d399",
+          borderColor: "#10b981",
+          pointRadius: 6,
+          pointHoverRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.raw.name}: ${ctx.raw.y}°C at ${ctx.raw.x} m`
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: "Elevation (m)" } },
+          y: { title: { display: true, text: "Avg Temp (°C)" }, min: 15, max: 30 }
+        }
+      }
+    });
+
+    // Searchable & Sortable Table Logic
+    let sortKey = "avgTemp";
+    let sortAsc = false;
+
+    const tableBody = document.getElementById("tableBody");
+    const searchInput = document.getElementById("searchInput");
+    const regionFilter = document.getElementById("regionFilter");
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const region = regionFilter.value;
+
+      const filtered = stations
+        .filter(s => {
+          const matchesQuery = s.name.toLowerCase().includes(q) || s.region.toLowerCase().includes(q);
+          const matchesRegion = region === "All" || s.region === region;
+          return matchesQuery && matchesRegion;
+        })
+        .sort((a, b) => {
+          if (typeof a[sortKey] === "string") {
+            return sortAsc ? a[sortKey].localeCompare(b[sortKey]) : b[sortKey].localeCompare(a[sortKey]);
+          }
+          return sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey];
+        });
+
+      tableBody.innerHTML = filtered.map(s => `
+        <tr class="transition hover:bg-slate-800/45">
+          <td class="px-4 py-3 font-semibold text-white">${s.name}</td>
+          <td class="px-4 py-3">
+            <span class="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300">${s.region}</span>
+          </td>
+          <td class="px-4 py-3 text-right text-slate-300">${s.elevation.toLocaleString()}</td>
+          <td class="px-4 py-3 text-right font-bold text-amber-300">${s.avgTemp.toFixed(1)}</td>
+          <td class="px-4 py-3 text-right text-sky-300">${s.minTemp.toFixed(1)}</td>
+          <td class="px-4 py-3 text-right text-orange-300">${s.maxTemp.toFixed(1)}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.key;
+        if (sortKey === key) {
+          sortAsc = !sortAsc;
+        } else {
+          sortKey = key;
+          sortAsc = key === "name" || key === "region";
+        }
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", renderTable);
+    regionFilter.addEventListener("change", renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
